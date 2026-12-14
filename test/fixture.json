@@ -1,0 +1,38 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "01012345678"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/check_spam_number": {
+      "number": "010-****-****",
+      "spam": "보이스피싱",
+      "spam_count": "1000+",
+      "registed_date": "2024-06-18",
+      "cyber_crime": "최근 3개월 내 3건 이상 접수된 민원이 없습니다.",
+      "cost": 20
+    }
+  },
+  "expect": {
+    "스팸 유형": "보이스피싱"
+  },
+  "expectedRows": [
+    {
+      "입력값": "01012345678",
+      "스팸 유형": "보이스피싱",
+      "신고 건수": "1000+",
+      "등록일": "2024-06-18",
+      "사이버범죄 안내": "최근 3개월 내 3건 이상 접수된 민원이 없습니다.",
+      "처리상태": "완료",
+      "플래그": "스팸 신고 이력"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/check_spam_number"
+  ],
+  "expectedFirstParams": {
+    "number": "01012345678"
+  }
+}

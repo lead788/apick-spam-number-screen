@@ -1,0 +1,25 @@
+{
+  "name": "apick-spam-number-screen",
+  "version": "1.0.0",
+  "description": "스팸 의심 번호 판별 — 고객센터·영업팀에 걸려 오는 번호가 스팸·보이스피싱으로 신고된 번호인지 일괄 확인합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "spam-number-screen": "bin/spam-number-screen.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/spam-number-screen.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "phone",
+    "security"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "apick-spam-number-screen",
+  "bin": "spam-number-screen",
+  "title": "스팸 의심 번호 판별",
+  "description": "고객센터·영업팀에 걸려 오는 번호가 스팸·보이스피싱으로 신고된 번호인지 일괄 확인합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "phone"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/check_spam_number",
+      "params": {
+        "number": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "스팸 유형",
+      "path": [
+        "spam"
+      ]
+    },
+    {
+      "name": "신고 건수",
+      "path": [
+        "spam_count"
+      ]
+    },
+    {
+      "name": "등록일",
+      "path": [
+        "registed_date"
+      ],
+      "fmt": "date"
+    },
+    {
+      "name": "사이버범죄 안내",
+      "path": [
+        "cyber_crime"
+      ],
+      "fmt": "cut:60"
+    }
+  ],
+  "flags": [
+    {
+      "label": "스팸 신고 이력",
+      "when": [
+        {
+          "col": "스팸 유형",
+          "op": "notempty"
+        },
+        {
+          "col": "처리상태",
+          "op": "eq",
+          "value": "완료"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "스팸 의심"
+    }
+  ]
+}
